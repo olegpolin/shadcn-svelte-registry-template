@@ -22,7 +22,7 @@ api: https://bits-ui.com/docs/components/progress#api-reference
 	});
 </script>
 
-<Progress {value} max={100} class="w-[60%]" />
+<Progress {value} max={100} class="w-[60%]" aria-label="Loading" />
 ```
 
 ## Installation
@@ -54,6 +54,6 @@ Use a `Field` component to add a label to the progress bar.
 		<span>Upload progress</span>
 		<span class="ml-auto font-normal text-muted-foreground tabular-nums">56%</span>
 	</Field.Label>
-	<Progress value={56} id="progress-upload" />
+	<Progress value={56} id="progress-upload" aria-label="Upload progress" />
 </Field.Field>
 ```

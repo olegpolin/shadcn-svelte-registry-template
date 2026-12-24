@@ -66,7 +66,7 @@ api: https://bits-ui.com/docs/components/select#api-reference
 
 `Select.Value` renders the label of the selected item, falling back to `placeholder` when nothing is selected.
 
-Pass `items` to `Select.Root` if a value is selected before the menu is first opened. Otherwise the trigger shows the raw value:
+Pass `items` to `Select.Root` to keep showing the label after the menu closes. Otherwise the trigger shows the raw value:
 
 ```svelte
 <script lang="ts">

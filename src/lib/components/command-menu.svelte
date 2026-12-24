@@ -32,7 +32,10 @@
 			</Button>
 		{/snippet}
 	</Dialog.Trigger>
-	<Dialog.Content showCloseButton={false} class="gap-0 p-2 pb-12 shadow-2xl ring-4">
+	<Dialog.Content
+		showCloseButton={false}
+		class="gap-0 p-2 pb-12 shadow-2xl ring-4 ring-neutral-200/80 dark:ring-neutral-800"
+	>
 		<Dialog.Header class="sr-only">
 			<Dialog.Title>Search documentation</Dialog.Title>
 			<Dialog.Description>Search for a page to open.</Dialog.Description>
@@ -40,9 +43,9 @@
 		<Command.Root class="bg-transparent p-0">
 			<Command.Input placeholder="Search documentation..." />
 			<Command.List class="no-scrollbar min-h-80">
-				<Command.Empty>No results found.</Command.Empty>
+				<Command.Empty class="py-12 text-muted-foreground">No results found.</Command.Empty>
 				{#each docsNav as group (group.title)}
-					<Command.Group heading={group.title}>
+					<Command.Group heading={group.title} class="**:data-command-group-heading:px-3">
 						{#each group.items as item (item.href)}
 							<Command.LinkItem
 								href={item.href}

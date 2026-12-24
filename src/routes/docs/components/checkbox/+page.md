@@ -34,7 +34,11 @@ api: https://bits-ui.com/docs/components/checkbox#api-reference
 	</Field.Field>
 	<Field.Label>
 		<Field.Field orientation="horizontal">
-			<Checkbox id="toggle-checkbox-2" name="toggle-checkbox-2" />
+			<Checkbox
+				id="toggle-checkbox-2"
+				name="toggle-checkbox-2"
+				aria-label="Enable notifications"
+			/>
 			<Field.Content>
 				<Field.Title>Enable notifications</Field.Title>
 				<Field.Description>You can enable or disable notifications at any time.</Field.Description>

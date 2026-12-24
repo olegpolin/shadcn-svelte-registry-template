@@ -64,7 +64,7 @@ To remove a component, delete its files, its docs page and its entry in `registr
 
 ## Imports
 
-Always import components from `#lib/components/ui`, the path they have in the projects that install them. The `imports` field in `package.json` points it to `src/lib/registry/ui`.
+Always import components from `#lib/components/ui`, the path they have in the projects that install them. The `imports` field in `package.json` points it to `src/lib/registry/ui`. Import hooks from `#lib/registry/hooks`.
 
 ## Build and deploy
 

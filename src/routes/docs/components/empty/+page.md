@@ -9,6 +9,7 @@ description: Use the Empty component to display an empty state.
 
 ```svelte run
 <script lang="ts">
+	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
 	import FolderCodeIcon from '@lucide/svelte/icons/folder-code';
 	import * as Empty from '#lib/components/ui/empty/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -28,6 +29,9 @@ description: Use the Empty component to display an empty state.
 		<Button>Create Project</Button>
 		<Button variant="outline">Import Project</Button>
 	</Empty.Content>
+	<Button variant="link" size="sm" href="/" class="text-muted-foreground">
+		Learn More <ArrowUpRightIcon data-icon="inline-end" />
+	</Button>
 </Empty.Root>
 ```
 

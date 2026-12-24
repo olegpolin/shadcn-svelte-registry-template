@@ -13,7 +13,7 @@ description: A text input component for forms and user data entry with built-in 
 	import { Input } from '#lib/components/ui/input/index.js';
 </script>
 
-<Field.Field>
+<Field.Field class="max-w-xs">
 	<Field.Label for="input-demo-api-key">API Key</Field.Label>
 	<Input id="input-demo-api-key" type="password" placeholder="sk-..." />
 	<Field.Description>Your API key is encrypted and stored securely.</Field.Description>
@@ -44,7 +44,7 @@ Use `Field.Field`, `Field.Label`, and `Field.Description` to create an input wit
 	import { Input } from '#lib/components/ui/input/index.js';
 </script>
 
-<Field.Field>
+<Field.Field class="max-w-xs">
 	<Field.Label for="input-field-username">Username</Field.Label>
 	<Input id="input-field-username" type="text" placeholder="Enter your username" />
 	<Field.Description>Choose a unique username for your account.</Field.Description>
@@ -62,7 +62,7 @@ Use `Field.Group` to show multiple `Field.Field` blocks and to build forms.
 	import { Input } from '#lib/components/ui/input/index.js';
 </script>
 
-<Field.Group>
+<Field.Group class="max-w-xs">
 	<Field.Field>
 		<Field.Label for="fieldgroup-name">Name</Field.Label>
 		<Input id="fieldgroup-name" placeholder="Jordan Lee" />
@@ -89,7 +89,7 @@ Use the `disabled` prop to disable the input. To style the disabled state, add t
 	import { Input } from '#lib/components/ui/input/index.js';
 </script>
 
-<Field.Field data-disabled>
+<Field.Field data-disabled class="max-w-xs">
 	<Field.Label for="input-demo-disabled">Email</Field.Label>
 	<Input id="input-demo-disabled" type="email" placeholder="Email" disabled />
 	<Field.Description>This field is currently disabled.</Field.Description>
@@ -106,7 +106,7 @@ Use the `aria-invalid` prop to mark the input as invalid. To style the invalid s
 	import { Input } from '#lib/components/ui/input/index.js';
 </script>
 
-<Field.Field data-invalid>
+<Field.Field data-invalid class="max-w-xs">
 	<Field.Label for="input-invalid">Invalid Input</Field.Label>
 	<Input id="input-invalid" placeholder="Error" aria-invalid />
 	<Field.Description>This field contains validation errors.</Field.Description>

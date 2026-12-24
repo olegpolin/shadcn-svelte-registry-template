@@ -107,7 +107,7 @@ Use `Field.Label` to wrap the entire `Field.Field` for a clickable card-style se
 				<Field.Title>Plus</Field.Title>
 				<Field.Description>For individuals and small teams.</Field.Description>
 			</Field.Content>
-			<RadioGroup.Item value="plus" id="plus-plan" />
+			<RadioGroup.Item value="plus" id="plus-plan" aria-label="Plus" />
 		</Field.Field>
 	</Field.Label>
 	<Field.Label for="pro-plan">
@@ -116,7 +116,7 @@ Use `Field.Label` to wrap the entire `Field.Field` for a clickable card-style se
 				<Field.Title>Pro</Field.Title>
 				<Field.Description>For growing businesses.</Field.Description>
 			</Field.Content>
-			<RadioGroup.Item value="pro" id="pro-plan" />
+			<RadioGroup.Item value="pro" id="pro-plan" aria-label="Pro" />
 		</Field.Field>
 	</Field.Label>
 	<Field.Label for="enterprise-plan">
@@ -125,7 +125,7 @@ Use `Field.Label` to wrap the entire `Field.Field` for a clickable card-style se
 				<Field.Title>Enterprise</Field.Title>
 				<Field.Description>For large teams and enterprises.</Field.Description>
 			</Field.Content>
-			<RadioGroup.Item value="enterprise" id="enterprise-plan" />
+			<RadioGroup.Item value="enterprise" id="enterprise-plan" aria-label="Enterprise" />
 		</Field.Field>
 	</Field.Label>
 </RadioGroup.Root>

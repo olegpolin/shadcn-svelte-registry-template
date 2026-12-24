@@ -73,7 +73,7 @@ Card-style selection where `Field.Label` wraps the entire `Field.Field` for a cl
 					Focus is shared across devices, and turns off when you leave the app.
 				</Field.Description>
 			</Field.Content>
-			<Switch id="switch-share" />
+			<Switch id="switch-share" aria-label="Share across devices" />
 		</Field.Field>
 	</Field.Label>
 	<Field.Label for="switch-notifications">
@@ -84,7 +84,7 @@ Card-style selection where `Field.Label` wraps the entire `Field.Field` for a cl
 					Receive notifications when focus mode is enabled or disabled.
 				</Field.Description>
 			</Field.Content>
-			<Switch id="switch-notifications" checked />
+			<Switch id="switch-notifications" checked aria-label="Enable notifications" />
 		</Field.Field>
 	</Field.Label>
 </Field.Group>
