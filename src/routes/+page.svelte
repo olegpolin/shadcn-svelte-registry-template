@@ -1,6 +1,8 @@
 <script lang="ts">
+	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
 	import Cards from '#lib/components/cards/cards.svelte';
 	import Seo from '#lib/components/seo.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 
 	const title = 'The Foundation for your Design System';
@@ -13,6 +15,9 @@
 <section
 	class="flex flex-col items-center gap-2 px-6 py-8 text-center md:pt-16 lg:pt-20 lg:pb-12 xl:gap-4"
 >
+	<Badge href="https://shadcn-svelte.com" target="_blank" rel="noreferrer" variant="secondary">
+		Based on shadcn-svelte <ArrowUpRightIcon data-icon="inline-end" />
+	</Badge>
 	<h1
 		class="max-w-4xl text-3xl font-semibold tracking-tight text-balance text-primary xl:text-5xl xl:tracking-tighter"
 	>
