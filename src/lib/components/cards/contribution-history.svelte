@@ -42,7 +42,7 @@
 		<div class="grid gap-3 xl:grid-cols-2">
 			<Item.Root variant="muted" class="flex-col items-stretch">
 				<Item.Content class="gap-1">
-					<Item.Description class="text-xs font-medium tracking-wider uppercase">
+					<Item.Description class="text-xs leading-normal font-medium tracking-wider uppercase">
 						Upcoming
 					</Item.Description>
 					<span class="text-base font-semibold">May 2024</span>
@@ -51,7 +51,7 @@
 			</Item.Root>
 			<Item.Root variant="muted" class="hidden flex-col items-stretch xl:flex">
 				<Item.Content class="gap-1">
-					<Item.Description class="text-xs font-medium tracking-wider uppercase">
+					<Item.Description class="text-xs leading-normal font-medium tracking-wider uppercase">
 						Savings Plan
 					</Item.Description>
 					<span class="text-base font-semibold">Accelerated</span>

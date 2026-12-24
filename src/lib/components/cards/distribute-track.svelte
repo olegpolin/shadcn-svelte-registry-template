@@ -8,12 +8,12 @@
 <Card.Root>
 	<Card.Content>
 		<Empty.Root class="p-4">
+			<Empty.Media variant="icon" class="size-10 [&_svg]:size-5">
+				<PlusIcon />
+			</Empty.Media>
 			<Empty.Header>
-				<Empty.Media variant="icon">
-					<PlusIcon />
-				</Empty.Media>
-				<Empty.Title>Distribute Track</Empty.Title>
-				<Empty.Description>
+				<Empty.Title class="text-lg">Distribute Track</Empty.Title>
+				<Empty.Description class="px-1">
 					Upload your first master to start reaching listeners on Spotify, Apple Music, and more.
 				</Empty.Description>
 			</Empty.Header>

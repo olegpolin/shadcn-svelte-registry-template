@@ -45,13 +45,17 @@
 			<div class="flex gap-2">
 				<Badge>Badge</Badge>
 				<Badge variant="secondary">Secondary</Badge>
+				<Badge variant="outline" class="hidden min-[125rem]:inline-flex">Outline</Badge>
 			</div>
 			<RadioGroup.Root value="apple" class="ml-auto flex w-fit gap-3" aria-label="Fruit preference">
 				<RadioGroup.Item value="apple" aria-label="Apple" />
 				<RadioGroup.Item value="banana" aria-label="Banana" />
 			</RadioGroup.Root>
-			<Checkbox checked aria-label="Enable email alerts" />
-			<Switch checked aria-label="Enable compact notifications" />
+			<div class="flex gap-3">
+				<Checkbox checked aria-label="Enable email alerts" />
+				<Checkbox class="hidden min-[125rem]:flex" aria-label="Enable push alerts" />
+			</div>
+			<Switch checked class="min-[125rem]:hidden" aria-label="Enable compact notifications" />
 		</div>
 		<div class="flex items-center gap-4">
 			<AlertDialog.Root>
@@ -94,6 +98,11 @@
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
 			</ButtonGroup>
+			<Switch
+				checked
+				class="hidden min-[125rem]:inline-flex"
+				aria-label="Enable advanced setting"
+			/>
 		</div>
 	</Card.Content>
 </Card.Root>

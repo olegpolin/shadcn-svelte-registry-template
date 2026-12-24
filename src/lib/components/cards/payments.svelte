@@ -1,8 +1,11 @@
 <script lang="ts">
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import CalendarIcon from '@lucide/svelte/icons/calendar';
+	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+	import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Item from '#lib/components/ui/item/index.js';
 
@@ -27,7 +30,15 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Payments</Card.Title>
+		<nav aria-label="Breadcrumb" class="flex items-center gap-2.5 text-muted-foreground">
+			<a href="/" class="hover:text-foreground">Home</a>
+			<ChevronRightIcon class="size-3.5" />
+			<Button variant="ghost" size="icon-sm" class="justify-start" aria-label="Account options">
+				<EllipsisIcon />
+			</Button>
+			<ChevronRightIcon class="size-3.5" />
+			<span class="text-foreground">Payments</span>
+		</nav>
 	</Card.Header>
 	<Card.Content>
 		<Item.Group>

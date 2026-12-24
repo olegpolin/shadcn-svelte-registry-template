@@ -19,7 +19,7 @@
 		Based on shadcn-svelte <ArrowUpRightIcon data-icon="inline-end" />
 	</Badge>
 	<h1
-		class="max-w-4xl text-3xl font-semibold tracking-tight text-balance text-primary xl:text-5xl xl:tracking-tighter"
+		class="max-w-4xl text-3xl font-semibold tracking-tight text-balance text-primary lg:leading-[1.1] xl:text-5xl xl:tracking-tighter"
 	>
 		{title}
 	</h1>

@@ -22,7 +22,7 @@
 			{#each targets as { name, target, saved, progress } (name)}
 				<Item.Root role="listitem" variant="muted" class="flex-col items-stretch">
 					<Item.Content class="gap-3">
-						<Item.Description class="text-xs font-medium tracking-wider uppercase">
+						<Item.Description class="text-xs leading-normal font-medium tracking-wider uppercase">
 							{name}
 						</Item.Description>
 						<span class="text-3xl font-semibold tabular-nums">{target}</span>

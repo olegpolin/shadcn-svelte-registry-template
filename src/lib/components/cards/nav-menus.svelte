@@ -68,8 +68,8 @@
 
 <div class="grid grid-cols-2 gap-4 xl:gap-6">
 	{#each sections as section (section.label)}
-		<Card.Root class="gap-1 p-2">
-			<p class="flex h-8 items-center px-2 text-xs font-medium text-muted-foreground">
+		<Card.Root class={['gap-1 p-2', section.label === 'Overview' && 'max-xl:order-first']}>
+			<p class="-mb-1 flex h-8 items-center px-3 text-xs font-medium text-muted-foreground">
 				{section.label}
 			</p>
 			{#each section.items as item (item.title)}

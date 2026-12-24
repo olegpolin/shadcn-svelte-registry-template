@@ -18,7 +18,7 @@
 <Card.Root>
 	<Card.Header>
 		<Card.Description>Claimable Balance</Card.Description>
-		<Card.Title class="text-4xl tabular-nums">
+		<Card.Title class="text-4xl leading-snug tabular-nums">
 			{formatCurrency(totalClaimable)}
 		</Card.Title>
 		<Badge variant="outline">

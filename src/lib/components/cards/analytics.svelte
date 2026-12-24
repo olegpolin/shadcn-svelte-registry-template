@@ -4,7 +4,7 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 </script>
 
-<Card.Root class="pb-0">
+<Card.Root size="sm" class="pb-0 [--card-spacing:--spacing(4)]!">
 	<Card.Header>
 		<Card.Title>Analytics</Card.Title>
 		<Card.Description>418.2K Visitors <Badge>+10%</Badge></Card.Description>
