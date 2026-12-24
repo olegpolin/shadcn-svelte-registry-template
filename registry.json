@@ -389,6 +389,43 @@
 			]
 		},
 		{
+			"name": "empty",
+			"type": "registry:ui",
+			"title": "Empty",
+			"description": "Use the Empty component to display an empty state.",
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/registry/ui/empty/empty-content.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/empty-description.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/empty-header.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/empty-media.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/empty-title.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/empty.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/index.ts",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "field",
 			"type": "registry:ui",
 			"title": "Field",
@@ -754,6 +791,23 @@
 				},
 				{
 					"path": "src/lib/registry/ui/separator/separator.svelte",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "skeleton",
+			"type": "registry:ui",
+			"title": "Skeleton",
+			"description": "Use to show a placeholder while content is loading.",
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/registry/ui/skeleton/index.ts",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/skeleton/skeleton.svelte",
 					"type": "registry:file"
 				}
 			]
