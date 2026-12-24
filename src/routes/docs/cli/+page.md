@@ -4,7 +4,7 @@ description: Use the shadcn-svelte CLI to add components to your project.
 ---
 
 <script>
-	import InstallCommand from '#lib/components/install-command.svelte';
+  import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
 ## init

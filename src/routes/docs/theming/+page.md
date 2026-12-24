@@ -11,13 +11,13 @@ Change the variables in your global stylesheet. Values in `:root` are for light 
 
 ```css title="src/routes/layout.css"
 :root {
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
 }
 
 .dark {
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
 }
 ```
 
