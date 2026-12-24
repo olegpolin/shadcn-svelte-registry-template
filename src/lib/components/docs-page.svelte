@@ -9,8 +9,10 @@
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
+	import CodeIcon from '@lucide/svelte/icons/code';
 	import DocsToc from '#lib/components/docs-toc.svelte';
 	import Seo from '#lib/components/seo.svelte';
+	import { siteConfig } from '#lib/config.js';
 	import { docsNav } from '#lib/navigation.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -36,6 +38,7 @@
 	const index = $derived(pages.findIndex(({ href }) => href === page.url.pathname));
 	const previous = $derived(pages[index - 1]);
 	const next = $derived(pages[index + 1]);
+	const component = $derived(page.url.pathname.match(/^\/docs\/components\/(.+)/)?.[1]);
 	const headings = $derived(plugin_data?.toc?.headings ?? []);
 </script>
 
@@ -65,7 +68,7 @@
 				</div>
 			</div>
 			<p class="text-balance text-muted-foreground md:max-w-[80%]">{description}</p>
-			{#if doc || api}
+			{#if doc || api || component}
 				<div class="flex gap-2 pt-4">
 					{#if doc}
 						<Badge href={doc} target="_blank" rel="noreferrer" variant="secondary">
@@ -75,6 +78,16 @@
 					{#if api}
 						<Badge href={api} target="_blank" rel="noreferrer" variant="secondary">
 							API Reference <ArrowUpRightIcon data-icon="inline-end" />
+						</Badge>
+					{/if}
+					{#if component}
+						<Badge
+							href="{siteConfig.github}/tree/main/src/lib/registry/ui/{component}"
+							target="_blank"
+							rel="noreferrer"
+							variant="secondary"
+						>
+							Component Source <CodeIcon data-icon="inline-end" />
 						</Badge>
 					{/if}
 				</div>
