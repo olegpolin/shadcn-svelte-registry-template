@@ -1,4 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
+import { mdsvex } from 'mdsvex';
+import { anchors } from '@mdsvex/plugin-anchors';
+import { toc } from '@mdsvex/plugin-toc';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -6,6 +9,12 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
+		mdsvex({
+			extensions: ['.md'],
+			templates: { default: '#lib/components/docs-page.svelte' },
+			heading_ids: true,
+			plugins: [anchors({ attrs: { class: 'no-underline' } }), toc()]
+		}),
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
