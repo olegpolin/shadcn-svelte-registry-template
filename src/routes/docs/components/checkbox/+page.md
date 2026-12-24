@@ -1,6 +1,8 @@
 ---
 title: Checkbox
 description: A control that allows the user to toggle between checked and not checked.
+doc: https://bits-ui.com/docs/components/checkbox
+api: https://bits-ui.com/docs/components/checkbox#api-reference
 ---
 
 <script>

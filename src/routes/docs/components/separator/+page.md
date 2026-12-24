@@ -1,6 +1,8 @@
 ---
 title: Separator
 description: Visually or semantically separates content.
+doc: https://bits-ui.com/docs/components/separator
+api: https://bits-ui.com/docs/components/separator#api-reference
 ---
 
 <script>

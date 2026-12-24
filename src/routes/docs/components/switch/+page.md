@@ -1,6 +1,8 @@
 ---
 title: Switch
 description: A control that turns a setting on or off.
+doc: https://bits-ui.com/docs/components/switch
+api: https://bits-ui.com/docs/components/switch#api-reference
 ---
 
 <script>

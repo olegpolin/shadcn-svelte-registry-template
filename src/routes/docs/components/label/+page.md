@@ -1,6 +1,8 @@
 ---
 title: Label
 description: Renders an accessible label associated with controls.
+doc: https://bits-ui.com/docs/components/label
+api: https://bits-ui.com/docs/components/label#api-reference
 ---
 
 <script>

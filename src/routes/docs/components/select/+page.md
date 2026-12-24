@@ -1,6 +1,8 @@
 ---
 title: Select
 description: Displays a list of options for the user to pick from—triggered by a button.
+doc: https://bits-ui.com/docs/components/select
+api: https://bits-ui.com/docs/components/select#api-reference
 ---
 
 <script>

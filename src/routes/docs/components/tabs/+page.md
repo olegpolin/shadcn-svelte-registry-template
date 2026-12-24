@@ -1,6 +1,8 @@
 ---
 title: Tabs
 description: A set of layered sections of content—known as tab panels—that are displayed one at a time.
+doc: https://bits-ui.com/docs/components/tabs
+api: https://bits-ui.com/docs/components/tabs#api-reference
 ---
 
 <script>

@@ -1,6 +1,8 @@
 ---
 title: Command
 description: Command menu for search and quick actions.
+doc: https://bits-ui.com/docs/components/command
+api: https://bits-ui.com/docs/components/command#api-reference
 ---
 
 <script>

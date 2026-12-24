@@ -46,7 +46,7 @@ npm run dev
 
    List every file, with the type `registry:hook` for hooks in `src/lib/registry/hooks`. If it uses another component, add that to `registryDependencies`, for example `"local:button"`. Components that the CLI adds along with it need their own entries. npm packages are detected automatically.
 
-3. Add a docs page at `src/routes/docs/components/<name>/+page.md`, with a `title` and `description` like the existing pages. It appears in the sidebar and search automatically.
+3. Add a docs page at `src/routes/docs/components/<name>/+page.md`, with a `title` and `description` like the existing pages. Add `doc` and `api` links to show them as badges. It appears in the sidebar and search automatically.
 
    A code block marked `run` is shown as a live preview with its code:
 

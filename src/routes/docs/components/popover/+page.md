@@ -1,6 +1,8 @@
 ---
 title: Popover
 description: Displays rich content in a portal, triggered by a button.
+doc: https://bits-ui.com/docs/components/popover
+api: https://bits-ui.com/docs/components/popover#api-reference
 ---
 
 <script>

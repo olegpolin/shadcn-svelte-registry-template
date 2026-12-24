@@ -1,6 +1,8 @@
 ---
 title: Dialog
 description: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+doc: https://bits-ui.com/docs/components/dialog
+api: https://bits-ui.com/docs/components/dialog#api-reference
 ---
 
 <script>
