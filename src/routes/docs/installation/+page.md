@@ -4,7 +4,7 @@ description: How to set up your project and add components.
 ---
 
 <script>
-	import InstallCommand from '#lib/components/install-command.svelte';
+  import InstallCommand from '#lib/components/install-command.svelte';
 </script>
 
 ## Create a project
@@ -36,7 +36,7 @@ You can then import it like this:
 
 ```svelte
 <script lang="ts">
-	import { Button } from '#lib/components/ui/button/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
 <Button>Click me</Button>

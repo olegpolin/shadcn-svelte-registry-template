@@ -32,15 +32,15 @@ npm run dev
 
    ```json
    {
-   	"name": "skeleton",
-   	"type": "registry:ui",
-   	"title": "Skeleton",
-   	"description": "Use to show a placeholder while content is loading.",
-   	"registryDependencies": [],
-   	"files": [
-   		{ "path": "src/lib/registry/ui/skeleton/skeleton.svelte", "type": "registry:file" },
-   		{ "path": "src/lib/registry/ui/skeleton/index.ts", "type": "registry:file" }
-   	]
+     "name": "skeleton",
+     "type": "registry:ui",
+     "title": "Skeleton",
+     "description": "Use to show a placeholder while content is loading.",
+     "registryDependencies": [],
+     "files": [
+       { "path": "src/lib/registry/ui/skeleton/skeleton.svelte", "type": "registry:file" },
+       { "path": "src/lib/registry/ui/skeleton/index.ts", "type": "registry:file" }
+     ]
    }
    ```
 
@@ -53,7 +53,7 @@ npm run dev
    ````md
    ```svelte run
    <script lang="ts">
-   	import { Button } from '#lib/components/ui/button/index.js';
+     import { Button } from '#lib/components/ui/button/index.js';
    </script>
 
    <Button>Click me</Button>
