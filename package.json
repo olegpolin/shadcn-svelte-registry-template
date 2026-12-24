@@ -24,6 +24,7 @@
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.96.0",
 		"@mdsvex/plugin-anchors": "^0.1.1",
+		"@mdsvex/plugin-external-links": "^0.1.1",
 		"@mdsvex/plugin-toc": "^0.2.0",
 		"@sveltejs/adapter-auto": "^8.0.1",
 		"@sveltejs/kit": "^3.5.0",

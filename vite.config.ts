@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import { mdsvex } from 'mdsvex';
 import { anchors } from '@mdsvex/plugin-anchors';
+import { external_links } from '@mdsvex/plugin-external-links';
 import { toc } from '@mdsvex/plugin-toc';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -13,7 +14,11 @@ export default defineConfig({
 			extensions: ['.md'],
 			templates: { default: '#lib/components/docs-page.svelte' },
 			heading_ids: true,
-			plugins: [anchors({ attrs: { class: 'no-underline' } }), toc()]
+			plugins: [
+				anchors({ attrs: { class: 'no-underline' } }),
+				external_links({ target: '_blank' }),
+				toc()
+			]
 		}),
 		sveltekit({
 			compilerOptions: {
