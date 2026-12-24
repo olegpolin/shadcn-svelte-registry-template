@@ -1,50 +1,47 @@
-# shadcn-svelte-registry-template
+# sv
 
-A template for creating your own [shadcn-svelte](https://www.shadcn-svelte.com) compatible component registry.
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-Docs and component previews: **[shadcn-svelte-registry-template.vercel.app](https://shadcn-svelte-registry-template.vercel.app)**
+## Creating a project
 
-[![A showcase of shadcn-svelte components](static/showcase.png)](https://shadcn-svelte-registry-template.vercel.app)
+If you're seeing this, you've probably already done this step. Congrats!
 
-The UI components are in `src/lib/registry/ui`, the docs for each component are in
-`src/lib/content/docs/components`, and the registry JSON file is `registry.json`. Read the
-[shadcn-svelte registry docs](https://www.shadcn-svelte.com/docs/registry) for more
-information on how registries work.
+```sh
+# create a new project
+npx sv create my-app
+```
+
+To recreate this project with the same configuration:
+
+```sh
+# recreate this project
+npx sv@1.12.1 create --template minimal --types ts --no-add-ons --install npm .
+```
+
+## Adding features
+
+Add features to your project with `sv add`:
+
+```sh
+npx sv add
+```
+
+For example, to add Tailwind CSS:
+
+```sh
+npx sv add tailwindcss
+```
 
 ## Developing
 
-Create a repo from this template (use GitHub's **Use this template** button), then:
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
 
 ```sh
-npm install
 npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
 ```
-
-## Making it yours
-
-- Set `name` and `homepage` in `registry.json`.
-- Update the registry URL and GitHub URL in `src/lib/constants.ts`. The docs pages
-  use these to generate each component's `npx shadcn-svelte add` command.
-- Edit the theme in `src/routes/layout.css` (the `:root`, `.dark`, and `@theme inline`
-  blocks) to give your components their own look.
-- Edit the components themselves in `src/lib/registry/ui`: change their markup,
-  classes, and variants, or remove the ones you don't want to ship.
-
-## Adding a new component
-
-The easiest way is to copy an existing component. To start from scratch:
-
-1. Create a folder in `src/lib/registry/ui` with the name of your component and add
-   its Svelte files (e.g. `button.svelte`, `index.ts`).
-2. Add examples in `src/lib/registry/examples` and a docs file in
-   `src/lib/content/docs/components` (e.g. `button.md`). Docs pages embed examples
-   by name: `<ComponentPreview name="button-demo" />` renders the matching example file.
-3. Add an entry for your component in `registry.json` with the paths to its files.
-4. Run `npm run registry:build` to generate `static/r/<name>.json`, which is the file
-   the CLI fetches. Production builds run this automatically.
-
-npm packages your components import are detected automatically when the registry is
-built, so they're installed alongside your components by the CLI.
 
 ## Building
 
@@ -54,15 +51,6 @@ To create a production version of your app:
 npm run build
 ```
 
-This also runs `npm run registry:build`, which generates the registry JSON files in
-`static/r` using your `registry.json` file.
-
 You can preview the production build with `npm run preview`.
 
-## Deploying
-
-Deploy like any SvelteKit app. Once deployed, anyone can add your components with:
-
-```sh
-npx shadcn-svelte@latest add https://your-site.com/r/button.json
-```
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
