@@ -54,6 +54,7 @@
 						<Button
 							variant="secondary"
 							size="icon-sm"
+							class="size-8 md:size-7"
 							href={previous.href}
 							aria-label="Previous page"
 						>
@@ -61,15 +62,23 @@
 						</Button>
 					{/if}
 					{#if next}
-						<Button variant="secondary" size="icon-sm" href={next.href} aria-label="Next page">
+						<Button
+							variant="secondary"
+							size="icon-sm"
+							class="size-8 md:size-7"
+							href={next.href}
+							aria-label="Next page"
+						>
 							<ArrowRightIcon />
 						</Button>
 					{/if}
 				</div>
 			</div>
-			<p class="text-balance text-muted-foreground md:max-w-[80%]">{description}</p>
+			<p class="text-[1.05rem] text-balance text-muted-foreground sm:text-base md:max-w-[80%]">
+				{description}
+			</p>
 			{#if doc || api || component}
-				<div class="flex gap-2 pt-4">
+				<div class="flex flex-wrap gap-2 pt-4">
 					{#if doc}
 						<Badge href={doc} target="_blank" rel="noreferrer" variant="secondary">
 							Docs <ArrowUpRightIcon data-icon="inline-end" />

@@ -27,7 +27,7 @@
 </script>
 
 <Card.Root>
-	<Card.Content class="flex justify-center pt-6">
+	<Card.Content class="flex items-center justify-center pt-6">
 		<div class="rounded-md border bg-white p-4">
 			<svg
 				viewBox="0 0 21 21"

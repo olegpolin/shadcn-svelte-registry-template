@@ -20,7 +20,7 @@
 	<Card.Content>
 		<Item.Group class="gap-3">
 			{#each targets as { name, target, saved, progress } (name)}
-				<Item.Root role="listitem" variant="muted" class="flex-col items-stretch">
+				<Item.Root role="listitem" variant="muted" class="flex-col flex-nowrap items-stretch">
 					<Item.Content class="gap-3">
 						<Item.Description class="text-xs leading-normal font-medium tracking-wider uppercase">
 							{name}

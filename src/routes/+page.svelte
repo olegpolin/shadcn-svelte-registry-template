@@ -24,7 +24,7 @@
 		{title}
 	</h1>
 	<p class="max-w-4xl text-balance sm:text-lg">{description}</p>
-	<div class="flex gap-2 pt-2">
+	<div class="flex flex-wrap justify-center gap-2 pt-2">
 		<Button href="/docs/installation" size="lg" class="rounded-full px-3">Get Started</Button>
 		<Button href="/docs/components" size="lg" variant="secondary" class="rounded-full px-3">
 			View Components
