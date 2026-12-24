@@ -1,28 +1,35 @@
 <script lang="ts">
-  import Seo from '#lib/components/seo.svelte';
-  import HeroSection from '#lib/components/hero-section.svelte';
-  import RootComponents from '#lib/components/root-components.svelte';
+	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
+	import Cards from '#lib/components/cards/cards.svelte';
+	import Seo from '#lib/components/seo.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 
-  const title = 'The Foundation for your Design System';
-  const description =
-    'A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code.';
+	const title = 'The Foundation for your Design System';
+	const description =
+		'Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.';
 </script>
 
 <Seo {title} {description} />
 
-<HeroSection
-  {title}
-  {description}
-  primaryCta={{
-    text: 'Get Started',
-    href: '/docs/installation'
-  }}
-  secondaryCta={{
-    text: 'View Components',
-    href: '/docs/components'
-  }}
-/>
+<section
+	class="flex flex-col items-center gap-2 px-6 py-8 text-center md:pt-16 lg:pt-20 lg:pb-12 xl:gap-4"
+>
+	<Badge href="https://shadcn-svelte.com" target="_blank" rel="noreferrer" variant="secondary">
+		Based on shadcn-svelte <ArrowUpRightIcon data-icon="inline-end" />
+	</Badge>
+	<h1
+		class="max-w-4xl text-3xl font-semibold tracking-tight text-balance text-primary lg:leading-[1.1] xl:text-5xl xl:tracking-tighter"
+	>
+		{title}
+	</h1>
+	<p class="max-w-4xl text-balance sm:text-lg">{description}</p>
+	<div class="flex flex-wrap justify-center gap-2 pt-2">
+		<Button href="/docs/installation" size="lg" class="rounded-full px-3">Get Started</Button>
+		<Button href="/docs/components" size="lg" variant="secondary" class="rounded-full px-3">
+			View Components
+		</Button>
+	</div>
+</section>
 
-<div class="3xl:max-w-screen-2xl mx-auto max-w-350 px-4 pb-6 lg:px-8">
-  <RootComponents />
-</div>
+<Cards />

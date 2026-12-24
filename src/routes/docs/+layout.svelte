@@ -1,51 +1,35 @@
 <script lang="ts">
-  import type { LayoutProps } from './$types';
-  import { page } from '$app/state';
-  import * as Sidebar from '#lib/registry/ui/sidebar/index.js';
+	import { page } from '$app/state';
+	import { docsNav } from '#lib/navigation.js';
+	import type { LayoutProps } from './$types';
 
-  let { children, data }: LayoutProps = $props();
-  let sidebarNavLinks = $derived(data.sidebarNavLinks);
+	let { children }: LayoutProps = $props();
 </script>
 
-<Sidebar.Provider class="px-2">
-  <Sidebar.Root
-    class="sticky top-14.25 z-30 h-[calc(100svh-7.5rem)] shrink-0 overscroll-none bg-transparent max-md:hidden xl:h-[calc(100svh-10rem)]"
-    collapsible="none"
-  >
-    <Sidebar.Content class="no-scrollbar overflow-x-hidden px-2">
-      <div
-        class="sticky -top-1 z-10 h-8 shrink-0 bg-linear-to-b from-background via-background/80 to-background/50 blur-xs"
-      ></div>
-      {#each sidebarNavLinks as group (group.title)}
-        <Sidebar.Group>
-          <Sidebar.GroupLabel class="font-medium text-muted-foreground">
-            {group.title}
-          </Sidebar.GroupLabel>
-          <Sidebar.GroupContent>
-            <Sidebar.Menu>
-              {#each group.links as link}
-                <Sidebar.MenuItem>
-                  <Sidebar.MenuButton
-                    class="h-7.5 w-fit text-[0.8rem] font-medium data-[active=true]:bg-accent"
-                    isActive={page.url.pathname === link.href}
-                  >
-                    {#snippet child({ props })}
-                      <a {...props} href={link.href}>
-                        <span class="absolute inset-0 flex w-full bg-transparent"></span>
-                        {link.title}
-                      </a>
-                    {/snippet}
-                  </Sidebar.MenuButton>
-                </Sidebar.MenuItem>
-              {/each}
-            </Sidebar.Menu>
-          </Sidebar.GroupContent>
-        </Sidebar.Group>
-      {/each}
-      <div
-        class="sticky -bottom-1 z-10 h-16 shrink-0 bg-linear-to-t from-background via-background/80 to-background/50 blur-xs"
-      ></div>
-    </Sidebar.Content>
-  </Sidebar.Root>
-  {@render children()}
-</Sidebar.Provider>
+<div class="flex flex-1 items-start px-2">
+	<div class="sticky top-18 hidden h-[calc(100svh-10rem)] w-72 shrink-0 lg:block">
+		<div class="absolute top-12 right-2 h-full w-px bg-border mask-y-from-90%"></div>
+		<nav
+			aria-label="Docs"
+			class="no-scrollbar h-full w-56 scroll-fade overflow-y-auto pt-10 pl-2.5 text-[0.8rem] font-medium"
+		>
+			{#each docsNav as group (group.title)}
+				<div class="flex flex-col items-start gap-0.5 p-2">
+					<p class="flex h-8 items-center px-2 text-xs text-muted-foreground">{group.title}</p>
+					{#each group.items as item (item.href)}
+						{const current = $derived(item.href === page.url.pathname)}
+						<a
+							href={item.href}
+							aria-current={current ? 'page' : undefined}
+							{@attach current && ((link) => link.scrollIntoView({ block: 'nearest' }))}
+							class="flex h-7.5 scroll-my-20 items-center rounded-lg px-2 hover:bg-accent aria-[current]:bg-accent"
+						>
+							{item.title}
+						</a>
+					{/each}
+				</div>
+			{/each}
+		</nav>
+	</div>
+	<div class="min-w-0 flex-1">{@render children()}</div>
+</div>

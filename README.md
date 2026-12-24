@@ -1,68 +1,83 @@
 # shadcn-svelte-registry-template
 
-A template for creating your own [shadcn-svelte](https://www.shadcn-svelte.com) compatible component registry.
+A template for creating your own [shadcn-svelte](https://www.shadcn-svelte.com) component registry.
 
-Docs and component previews: **[shadcn-svelte-registry-template.vercel.app](https://shadcn-svelte-registry-template.vercel.app)**
+**[View the live site](https://shadcn-svelte-registry-template.vercel.app)**
 
-[![A showcase of shadcn-svelte components](static/showcase.png)](https://shadcn-svelte-registry-template.vercel.app)
+[![The home page of the template](static/showcase.png)](https://shadcn-svelte-registry-template.vercel.app)
 
-The UI components are in `src/lib/registry/ui`, the docs for each component are in
-`src/lib/content/docs/components`, and the registry JSON file is `registry.json`. Read the
-[shadcn-svelte registry docs](https://www.shadcn-svelte.com/docs/registry) for more
-information on how registries work.
+## Getting started
 
-## Developing
-
-Create a repo from this template (use GitHub's **Use this template** button), then:
+Create a repository with GitHub's **Use this template** button, then:
 
 ```sh
 npm install
 npm run dev
 ```
 
-## Making it yours
+## Make it yours
 
-- Set `name` and `homepage` in `registry.json`.
-- Update the registry URL and GitHub URL in `src/lib/constants.ts`. The docs pages
-  use these to generate each component's `npx shadcn-svelte add` command.
-- Edit the theme in `src/routes/layout.css` (the `:root`, `.dark`, and `@theme inline`
-  blocks) to give your components their own look.
-- Edit the components themselves in `src/lib/registry/ui`: change their markup,
-  classes, and variants, or remove the ones you don't want to ship.
+- **Name and URL:** `name` and `homepage` in `registry.json`. The install commands in the docs use this URL.
+- **GitHub link:** `src/lib/config.ts`
+- **Theme and fonts:** `src/routes/layout.css`. To use a [preset](https://www.shadcn-svelte.com/create), run `npx shadcn-svelte@latest init --preset <preset>`, accept the defaults and put the same preset in `src/routes/docs/installation/+page.md`.
+- **Home page:** `src/routes/+page.svelte` and `src/lib/components/cards`
+- **Introduction and footer:** `src/routes/docs/+page.md` and `src/lib/components/site-footer.svelte`
+- **Images:** `static/showcase.png`, also used for link previews, and `src/lib/assets/favicon.svg`
 
-## Adding a new component
+## Add a component
 
-The easiest way is to copy an existing component. To start from scratch:
+1. Put its files in `src/lib/registry/ui/<name>`. To start from a shadcn-svelte component, run `npx shadcn-svelte@latest add <name>`.
 
-1. Create a folder in `src/lib/registry/ui` with the name of your component and add
-   its Svelte files (e.g. `button.svelte`, `index.ts`).
-2. Add examples in `src/lib/registry/examples` and a docs file in
-   `src/lib/content/docs/components` (e.g. `button.md`). Docs pages embed examples
-   by name: `<ComponentPreview name="button-demo" />` renders the matching example file.
-3. Add an entry for your component in `registry.json` with the paths to its files.
-4. Run `npm run registry:build` to generate `static/r/<name>.json`, which is the file
-   the CLI fetches. Production builds run this automatically.
+2. Add it to `items` in `registry.json`:
 
-npm packages your components import are detected automatically when the registry is
-built, so they're installed alongside your components by the CLI.
+   ```json
+   {
+   	"name": "skeleton",
+   	"type": "registry:ui",
+   	"title": "Skeleton",
+   	"description": "Use to show a placeholder while content is loading.",
+   	"registryDependencies": [],
+   	"files": [
+   		{ "path": "src/lib/registry/ui/skeleton/skeleton.svelte", "type": "registry:file" },
+   		{ "path": "src/lib/registry/ui/skeleton/index.ts", "type": "registry:file" }
+   	]
+   }
+   ```
 
-## Building
+   List every file, with the type `registry:hook` for hooks in `src/lib/registry/hooks`. If it uses another component, add that to `registryDependencies`, for example `"local:button"`. Components that the CLI adds along with it need their own entries. npm packages are detected automatically.
 
-To create a production version of your app:
+3. Add a docs page at `src/routes/docs/components/<name>/+page.md`, with a `title` and `description` like the existing pages. Add `doc` and `api` links to show them as badges. It appears in the sidebar and search automatically.
+
+   A code block marked `run` is shown as a live preview with its code:
+
+   ````md
+   ```svelte run
+   <script lang="ts">
+   	import { Button } from '#lib/components/ui/button/index.js';
+   </script>
+
+   <Button>Click me</Button>
+   ```
+   ````
+
+To remove a component, delete its files, its docs page and its entry in `registry.json`. Remove it from the `registryDependencies` of other components too. `npm run check` and `npm run build` point out any imports that are left, except in code blocks without `run`.
+
+## Imports
+
+Always import components from `#lib/components/ui`, the path they have in the projects that install them. The `imports` field in `package.json` points it to `src/lib/registry/ui`. Import hooks from `#lib/registry/hooks`.
+
+## Build and deploy
 
 ```sh
 npm run build
 ```
 
-This also runs `npm run registry:build`, which generates the registry JSON files in
-`static/r` using your `registry.json` file.
-
-You can preview the production build with `npm run preview`.
-
-## Deploying
-
-Deploy like any SvelteKit app. Once deployed, anyone can add your components with:
+This generates the registry in `static/r`, then builds the site. Deploy it like any [SvelteKit app](https://svelte.dev/docs/kit/adapters). Anyone can then add your components:
 
 ```sh
 npx shadcn-svelte@latest add https://your-site.com/r/button.json
 ```
+
+To try it locally first, run `npm run registry:build` and `npm run dev`, then use `http://localhost:5173/r/button.json`.
+
+Read the [registry docs](https://www.shadcn-svelte.com/docs/registry) to learn more about registries.
